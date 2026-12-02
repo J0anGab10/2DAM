@@ -1,6 +1,0 @@
-<resources>
-    <string name="app_name">PracticaLayoutComposeJGGC</string>
-    <string name="title_activity_pantalla_verde">PantallaVerde</string>
-    <string name="title_activity_pantalla_roja">PantallaRoja</string>
-    <string name="title_activity_pantalla_azul">PantallaAzul</string>
-</resources>
