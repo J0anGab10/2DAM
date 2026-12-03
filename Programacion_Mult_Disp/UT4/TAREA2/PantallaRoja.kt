@@ -1,10 +1,13 @@
 package com.jggc.holamundo
 
+import android.content.Intent
 import android.os.Bundle
+import android.text.style.BackgroundColorSpan
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,42 +46,69 @@ class PantallaRoja : ComponentActivity() {
 fun Greeting3(name: String, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
-            .fillMaxSize()
+            .fillMaxWidth()
+            .background(Color.LightGray)
     ) {
+        val context = LocalContext.current
         Text(
-            text = "PROGRAMACIÓN MULTIMEDIA",
+            text = "PantallaRoja - JGGC",
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(15.dp)
-
+                .clickable { val intent = Intent(context, PantallaAzul::class.java)
+                    context.startActivity(intent) }
         )
 
         Row(
             modifier = Modifier
                 .weight(1f)
-                .background(Color.White)
         ) {
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxSize()
-                    .background(Color.Blue)
+                    .background(Color.White)
             )
             Box(
                 modifier = Modifier
-                    .weight(3f)
+                    .weight(1f)
+                    .background(Color.Red)
+                    .fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .background(Color.White)
+                    .fillMaxSize()
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .weight(1f)
+        ) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxSize()
+                    .background(Color.Red)
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
                     .background(Color.White)
                     .fillMaxSize()
             )
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .background(Color.Blue)
+                    .background(Color.Red)
                     .fillMaxSize()
             )
         }
     }
+
 }
 
 @Preview(showBackground = true)
