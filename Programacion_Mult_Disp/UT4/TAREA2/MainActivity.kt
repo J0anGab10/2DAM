@@ -50,7 +50,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     ) {
         val context = LocalContext.current
         Text(
-            text = "PROGRAMACIÓN MULTIMEDIA",
+            text = "PROGRAMACIÓN MULTIMEDIA - DVF",
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
