@@ -1,7 +1,7 @@
 tickets_raw = [
-    "T-102 | ana.lopez | Impresora sin tóner | media",
+    "  T-102 | ana.lopez | Impresora sin tóner | media  ",
     "T-15 | carlos.ruiz | Error acceso VPN | alta",
-    "T-88 | ana.lopez | Pantalla parpadea | Baja",
+    "  T-88 | ana.lopez | Pantalla parpadea | Baja  ",
     "T-204 | marta.gil | Teclado no responde | Alta",
 ]
 
@@ -68,27 +68,32 @@ def ordenar_tickets(tickets):
 
 if __name__ == "__main__":
     tickets = cargar_tickets(tickets_raw)
-    print("1. Tickets limpios")
+    print("1. Tickets limpios:")
     for t in tickets:
-        print(t)
+        print(" ", t)
 
-    print("\n2. Búsqueda 'ana.lopez'")
-    for t in buscar_tickets(tickets, "ana.lopez"):
-        print(t)
+    consulta = "ana.lopez"
+    resultados = buscar_tickets(tickets, consulta)
+    print(f"\n2. Búsqueda '{consulta}':")
+    if resultados:
+        for t in resultados:
+            print(" ", t)
+    else:
+        print("  No se encontraron coincidencias.")
 
     conteo, estados = resumen_usuarios(tickets, resueltos_iniciales)
-    print("\n3. Resumen por usuario y estado previo")
+    print("\n3. Resumen por usuario y estado previo:")
     for usuario, total in conteo.items():
-        print(f"Usuario {usuario}: {total} ticket(s)")
-    print("Estado previo por ticket:")
+        print(f"  Usuario {usuario}: {total} ticket(s)")
+    print("  Estado previo por ticket:")
     for codigo, estado in estados.items():
-        print(f"  {codigo} -> {estado}")
+        print(f"    {codigo} -> {estado}")
 
     ordenados = ordenar_tickets(tickets)
-    print("\n4. Tickets ordenados")
+    print("\n4. Tickets ordenados:")
     for t in ordenados:
-        print(t)
+        print(" ", t)
 
     print("\nMayor y menor prioridad:")
-    print("Mayor prioridad (primero):", ordenados[0])
-    print("Menor prioridad (último):", ordenados[-1])
+    print("  Mayor prioridad (primero):", ordenados[0])
+    print("  Menor prioridad (último):", ordenados[-1])
